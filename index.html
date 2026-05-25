@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>القرآن الكريم - Al-Quran PWA</title>
+  
+  <!-- SEO & Favicons -->
+  <link rel="icon" type="image/x-icon" href="images/favicon.png">
+  <meta name="description" content="تطبيق القرآن الكريم المتكامل للهواتف والحواسب. قراءة، تلاوة بأصوات أشهر القراء، مفضلة، مسبحة إلكترونية، مواقيت الصلاة واتجاه القبلة بدقة عالية.">
+  
+  <!-- Web Manifest for Mobile App Installation -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#043e2e">
+  
+  <!-- Apple Mobile Support -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="القرآن الكريم">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+
+  <!-- Main Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- SIDEBAR - Desktop Menu -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">🕋</div>
+        <div class="logo-text">القرآن الكريم</div>
+      </div>
+      
+      <nav class="nav-menu">
+        <a id="nav-home" class="nav-item active">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>الصفحة الرئيسية</span>
+        </a>
+        <a id="nav-reader" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>تلاوة وقراءة</span>
+        </a>
+        <a id="nav-bookmarks" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span>المفضلة</span>
+        </a>
+        <a id="nav-tasbih" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg>
+          <span>المسبحة</span>
+        </a>
+        <a id="nav-prayer" class="nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span>مواقيت الصلاة والقبلة</span>
+        </a>
+        
+        <!-- Mobile Install Button in Sidebar for desktop PWA support -->
+        <button class="nav-item btn-install-app" style="display: none; background-color: var(--color-accent); color: #153e35; margin-top: auto; font-weight: bold;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>تنزيل التطبيق على الجهاز</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-icon btn-toggle-theme" title="الوضع الليلي/النهاري"></button>
+        <button id="btn-open-settings" class="btn-icon" title="الإعدادات">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="mobile-nav">
+      <div class="mobile-nav-menu">
+        <a id="m-nav-home" class="mobile-nav-item active">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span>الرئيسية</span>
+        </a>
+        <a id="m-nav-bookmarks" class="mobile-nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span>المفضلة</span>
+        </a>
+        <a id="m-nav-tasbih" class="mobile-nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2v2"/><path d="M12 20v2"/></svg>
+          <span>المسبحة</span>
+        </a>
+        <a id="m-nav-prayer" class="mobile-nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span>مواقيت وصلاة</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- MAIN DISPLAY AREA -->
+    <main class="main-content">
+      
+      <!-- TOP STATUS / SETTINGS HEADER FOR MOBILE/TABLET -->
+      <header class="page-header">
+        <div class="page-title">
+          <span>🕌</span>
+          <span>القرآن الكريم تصميم و تطوير: <span class="dev-name">شاوشي ابراهيم</span></span>
+        </div>
+        
+        <!-- Search container (active only on home page) -->
+        <div class="search-container" id="main-search-bar">
+          <input type="text" id="surah-search" class="search-input" placeholder="ابحث باسم السورة، رقمها أو بالإنجليزية...">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+
+        <div class="settings-bar">
+          <button class="btn-icon btn-toggle-theme" title="الوضع الليلي/النهاري"></button>
+          <button class="btn-icon btn-install-app" style="display: none;" title="تثبيت التطبيق على الهاتف">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- PAGE 1: SURAH LIST (HOME) -->
+      <section id="home-page-container">
+        <div class="surah-grid" id="surah-list-container">
+          <!-- Populated dynamically via JS -->
+          <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-muted);">
+            جاري تحميل قائمة السور...
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: SURAH READER -->
+      <section id="reader-page-container" style="display: none;">
+        <!-- Populated dynamically via JS when a Surah is clicked -->
+      </section>
+
+      <!-- PAGE 3: BOOKMARKS -->
+      <section id="bookmarks-page-container" style="display: none;">
+        <!-- Populated dynamically via JS -->
+      </section>
+
+      <!-- PAGE 4: TASBIH -->
+      <section id="tasbih-page-container" style="display: none;">
+        <!-- Populated dynamically via JS -->
+      </section>
+
+      <!-- PAGE 5: PRAYER TIMES & QIBLA -->
+      <section id="prayer-page-container" style="display: none;">
+        <!-- Populated dynamically via JS -->
+      </section>
+
+    </main>
+
+    <!-- PERSISTENT BOTTOM AUDIO PLAYER BAR -->
+    <div class="audio-player-bar" id="audio-player">
+      <div class="player-inner">
+        <!-- Surah/Ayah Details -->
+        <div class="player-info">
+          <div id="player-surah-title" class="player-surah">سورة الفاتحة</div>
+          <div id="player-ayah-desc" class="player-ayah">الآية 1: بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ...</div>
+        </div>
+
+        <!-- Audio controls and progress -->
+        <div class="player-controls">
+          <div class="controls-buttons">
+            <button class="btn-player" onclick="window.quranManager.playPrevAyah()" title="الآية السابقة">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+            </button>
+            <button id="player-play-btn" class="btn-player play-pause" onclick="window.quranManager.togglePlayPause()" title="تشغيل / إيقاف">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </button>
+            <button class="btn-player" onclick="window.quranManager.playNextAyah()" title="الآية التالية">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+            </button>
+            <button class="btn-player" onclick="window.quranManager.stopAudio()" title="إغلاق المشغل" style="margin-right: 8px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          
+          <div class="progress-container">
+            <span id="player-time-current" class="time-label">0:00</span>
+            <div id="player-progress-bg" class="progress-bar-bg">
+              <div id="player-progress-fill" class="progress-bar-fill"></div>
+            </div>
+            <span id="player-time-duration" class="time-label">0:00</span>
+          </div>
+        </div>
+
+        <!-- Volume & Reciter select -->
+        <div class="player-settings">
+          <div class="volume-container">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <input type="range" id="player-volume" class="volume-slider" min="0" max="1" step="0.1" value="0.8">
+          </div>
+          
+          <select id="player-reciter-select" class="option-select" style="background-color: #19322c; border-color: rgba(255,255,255,0.2); color: white;">
+            <option value="ar.alafasy">مشاري العفاسي</option>
+            <option value="ar.abdurrahmaansudais">عبد الرحمن السديس</option>
+            <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS & INSTALLATION INSTRUCTIONS MODAL -->
+    <div class="modal-overlay" id="settings-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">الإعدادات والتثبيت على الهاتف</h3>
+          <button id="btn-close-settings" style="color: var(--text-muted);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        
+        <div class="modal-body">
+          <div class="setting-row">
+            <span class="setting-label">القارئ الافتراضي:</span>
+            <select id="modal-reciter-select" class="option-select">
+              <option value="ar.alafasy">مشاري العفاسي</option>
+              <option value="ar.abdurrahmaansudais">عبد الرحمن السديس</option>
+              <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option>
+            </select>
+          </div>
+          
+          <div style="border-top: 1px solid var(--border-color); padding-top: 16px;">
+            <h4 style="color: var(--color-primary); font-weight: bold; margin-bottom: 8px;">كيفية تثبيت التطبيق على هاتفك 📱</h4>
+            
+            <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 12px;">
+              تطبيقنا مصمم بتقنية <strong>Progressive Web App (PWA)</strong>، مما يعني أنه يمكنك تثبيته على هاتفك الذكي (Android أو iPhone) ليعمل كتطبيق أصلي تماماً ويدعم التشغيل دون إنترنت!
+            </p>
+
+            <div style="background-color: var(--bg-tertiary); padding: 12px; border-radius: 8px; font-size: 12px; line-height: 1.7; color: var(--text-primary);">
+              <strong>لهواتف الأندرويد (Google Chrome):</strong><br>
+              1. افتح رابط التطبيق في متصفح كروم.<br>
+              2. اضغط على النقاط الثلاث في أعلى اليسار.<br>
+              3. اختر <strong>"إضافة إلى الشاشة الرئيسية"</strong> أو <strong>"تثبيت التطبيق"</strong>.<br><br>
+              
+              <strong>لهواتف الآيفون (Safari):</strong><br>
+              1. افتح رابط التطبيق في متصفح سفاري.<br>
+              2. اضغط على زر <strong>"مشاركة" (Share)</strong> في الأسفل.<br>
+              3. اسحب القائمة لأسفل واختر <strong>"إضافة إلى الشاشة الرئيسية" (Add to Home Screen)</strong>.<br>
+              4. اضغط <strong>"إضافة" (Add)</strong> في أعلى اليمين.
+            </div>
+          </div>
+
+          <button class="btn-tasbih btn-tasbih-accent btn-install-app" style="width: 100%; justify-content: center; margin-top: 8px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>اضغط هنا لتثبيت التطبيق الآن</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- App Scripts -->
+  <script src="tasbih.js"></script>
+  <script src="prayer.js"></script>
+  <script src="bookmarks.js"></script>
+  <script src="quran.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
