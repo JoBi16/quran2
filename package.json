@@ -1,0 +1,9 @@
+{
+  "name": "cloned-pdf-tools",
+  "version": "1.0.0",
+  "description": "Cloned PDF Tools website",
+  "scripts": {
+    "start": "python server.py",
+    "serve": "npx http-server . -p 8080 --proxy http://localhost:8080? -c-1"
+  }
+}

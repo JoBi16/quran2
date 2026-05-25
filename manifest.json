@@ -1,0 +1,26 @@
+{
+  "name": "القرآن الكريم - Al-Quran",
+  "short_name": "القرآن",
+  "description": "تطبيق القرآن الكريم المتكامل - قراءة وتلاوة وأوقات الصلاة والقبلة والمسبحة الإلكترونية",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#043e2e",
+  "theme_color": "#043e2e",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "images/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
